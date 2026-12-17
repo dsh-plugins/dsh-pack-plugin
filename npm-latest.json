@@ -1,0 +1,10 @@
+{
+  "name": "@dsh-plugin/dsh-pack-plugin",
+  "latest": "0.4.0",
+  "publishedAt": "2026-12-17T07:01:49.377Z",
+  "dist": {
+    "tarball": "https://registry.npmjs.org/@dsh-plugin/dsh-pack-plugin/-/dsh-pack-plugin-0.4.0.tgz",
+    "integrity": "sha512-x2WtKIXm94tmDMjFRRpIenP1U5t7gneFZ2cT4xIw5Jbq+6JDt37YAA42M+NNtDIBhRg/sfoxDtYn1JY5TO6vuQ==",
+    "unpackedSize": 4469633
+  }
+}
