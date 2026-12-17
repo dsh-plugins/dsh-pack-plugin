@@ -65,9 +65,9 @@
     "prepack": "npm run bundle && npm test"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.0.2",
-    "@deepseek-ai/cordis-plugin-include": "1.0.7",
-    "@deepseek-ai/cordis-plugin-loader": "1.0.3",
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/cordis-plugin-include": "1.2.1",
+    "@deepseek-ai/cordis-plugin-loader": "1.2.1",
     "esbuild": "^0.25.0",
     "fflate": "^0.8.2",
     "proxy-agent": "^8.0.2",
@@ -75,5 +75,9 @@
     "react": "^18.3.1",
     "semver": "^7.8.6",
     "yaml": "^2.8.1"
+  },
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.3.0-rc.3"
   }
 }

@@ -76,13 +76,18 @@ export function registerRpc(ctx, runtime) {
   const route = {
     kind: 'prefix',
     path: CHANNEL,
-    handler: async (req, res) => {
-      // 复用 connection 的 Host/Origin + 浏览器鉴权栅栏（与 /api 同策略）。
-      const rejection = ctx?.connection?.requestRejection?.(req);
-      if (rejection) {
-        res.writeHead(rejection);
-        res.end(rejection === 401 ? 'unauthorized' : 'forbidden');
-        return;
+    auth: 'required',
+    handler: async (req, res, peer) => {
+      // 0.3.0+ 由 webServer 按 auth 策略注入 peer；低版本与单元测试保留 connection.requestRejection 回退。
+      if (peer === undefined) {
+        const rejection = typeof ctx?.connection?.requestRejection === 'function'
+          ? ctx.connection.requestRejection(req)
+          : 401;
+        if (rejection) {
+          res.writeHead(rejection);
+          res.end(rejection === 401 ? 'unauthorized' : 'forbidden');
+          return;
+        }
       }
       // GET 只服务悬浮球脚本（同一 prefix 路由，不新增路由以免撞 duplicate 检查）：
       // /dsh-pack/ball.js → lib/ball.js 产物。no-store 避免升级后浏览器仍用旧球。
